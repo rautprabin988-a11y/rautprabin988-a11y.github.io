@@ -52,6 +52,10 @@ Visit my portfolio: **https://rautprabin988-a11y.github.io/**
 ## Connect
 
 - GitHub: https://github.com/rautprabin988-a11y
+- Instagram: https://www.instagram.com/prabinraut9988/
+- Facebook: https://www.facebook.com/share/1LRpQwshen/
+- WhatsApp: https://wa.me/pranin261?s=t
+- LinkedIn: https://www.linkedin.com/in/prabin-raut-216bab3a0/
 
 ---
 
