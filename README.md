@@ -1,33 +1,58 @@
 # Prabin Raut — Personal Portfolio
 
-Welcome to my personal portfolio website.
+BBS Fourth-Year Finance student at Tribhuvan University, Nepal. Interested in finance, banking, business, economics, technology, research and continuous learning.
 
-I am Prabin Raut, a BBS student specializing in Finance in Nepal. I am interested in finance, business, economics, research, technology and entrepreneurship.
+## About
+
+I am Prabin Raut, a Bachelor of Business Studies (BBS) student in my fourth year, with an academic focus on Finance. I enjoy exploring how financial knowledge, business and technology connect with practical opportunities. I am building my knowledge and skills step by step through study, research and hands-on learning.
+
+## Education
+
+- **Degree:** Bachelor of Business Studies (BBS), Fourth Year
+- **Academic focus:** Finance
+- **University:** [Tribhuvan University](https://tu.edu.np/)
+- **College:** Not listed yet
+
+## Interests
+
+- Finance and banking
+- Financial management and economics
+- Business and entrepreneurship
+- Research, analysis and critical thinking
+- Technology and artificial intelligence
+- Education and personal development
+
+## Skills & Learning
+
+- Basic computer and digital productivity skills
+- Research, communication and problem-solving
+- Financial and business concepts
+- Learning to use AI tools for research and productivity
+
+## AI Tools
+
+- ChatGPT
+- Claude
+- Google Gemini (beginner / exploring)
+
+## Current Focus
+
+Strengthening my finance knowledge, improving research and analytical skills, and exploring practical projects. Projects will be added as I develop and complete them.
 
 ## Website
 
-Visit the live portfolio: **https://rautprabin988-a11y.github.io/**
+Visit my portfolio: **https://rautprabin988-a11y.github.io/**
 
 ## Built With
 
 - HTML5
 - CSS3
-- A little JavaScript
+- JavaScript
 - GitHub Pages
 
-## Areas of Interest
+## Connect
 
-- Finance and economics
-- Business and entrepreneurship
-- Research and analysis
-- Technology and artificial intelligence
-- Communication and continuous learning
-
-## Repository
-
-This repository contains the source code for my personal portfolio website.
-
-GitHub: https://github.com/rautprabin988-a11y
+- GitHub: https://github.com/rautprabin988-a11y
 
 ---
 
