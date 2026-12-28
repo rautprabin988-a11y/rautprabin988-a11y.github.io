@@ -1,6 +1,6 @@
 # Prabin Raut — Personal Portfolio
 
-BBS Fourth-Year Finance student at Tribhuvan University, Nepal. Interested in finance, banking, business, economics, technology, research and continuous learning.
+BBS Fourth-Year Finance student at **Tribhuvan University, Nepal**. Interested in finance, banking, business, economics, technology, research and continuous learning.
 
 ## About
 
@@ -10,8 +10,7 @@ I am Prabin Raut, a Bachelor of Business Studies (BBS) student in my fourth year
 
 - **Degree:** Bachelor of Business Studies (BBS), Fourth Year
 - **Academic focus:** Finance
-- **University:** [Tribhuvan University](https://tu.edu.np/)
-- **College:** Not listed yet
+- **University / Institution:** [Tribhuvan University](https://tu.edu.np/)
 
 ## Interests
 
