@@ -106,14 +106,14 @@
     </div></section>
   </main>
   <aside class="games-widget" aria-label="Mini games">
-    <button class="games-launcher" id="games-launcher" type="button" aria-expanded="false" aria-controls="games-panel"><span aria-hidden="true">🎮</span><span>Play a game</span></button>
+    <button class="games-launcher" id="games-launcher" type="button" aria-label="Play Game" title="Play Game" aria-expanded="false" aria-controls="games-panel"><span aria-hidden="true">🎮</span></button>
     <section class="games-panel" id="games-panel" aria-label="Mini games" hidden>
       <header class="games-header"><div><strong>Prabin’s Mini Arcade</strong><small>A little fun before you go?</small></div><button id="games-close" type="button" aria-label="Close games">×</button></header>
       <div class="game-tabs" role="tablist" aria-label="Choose a game">
-        <button class="game-tab active" id="tab-ttt" type="button" role="tab" aria-selected="true" aria-controls="game-ttt">Tic-Tac-Toe</button>
-        <button class="game-tab" id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="game-memory">Memory Match</button>
+        <button class="game-tab" id="tab-ttt" type="button" role="tab" aria-selected="false" aria-controls="game-ttt"><span class="game-choice-logo" aria-hidden="true">⭕</span><span class="game-choice-name">Tic-Tac-Toe</span><small>Strategy game</small></button>
+        <button class="game-tab" id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="game-memory"><span class="game-choice-logo" aria-hidden="true">🧠</span><span class="game-choice-name">Memory Match</span><small>Memory game</small></button>
       </div>
-      <section class="game-screen" id="game-ttt" role="tabpanel" aria-labelledby="tab-ttt">
+      <section class="game-screen" id="game-ttt" role="tabpanel" aria-labelledby="tab-ttt" hidden>
         <p class="game-intro">You are <b>X</b>. Play against Prabin’s game AI — both sides have a fair chance!</p>
         <div class="ttt-status" id="ttt-status" aria-live="polite">Your turn — choose a square.</div>
         <div class="ttt-board" id="ttt-board" aria-label="Tic-Tac-Toe board">
