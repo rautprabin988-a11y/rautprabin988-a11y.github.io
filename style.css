@@ -202,3 +202,24 @@ html[data-theme="dark"] .interest-item>span{
   .interest-item:nth-child(odd),
   .interest-item:nth-child(even){padding:10px 0}
 }
+
+
+/* Soft blended page backgrounds: warm light-neutral fading gently into pale green.
+   Background only; text colours and typography remain unchanged. */
+html:not([data-theme="dark"]) body{
+  background:#f7f8f3;
+}
+html:not([data-theme="dark"]) .hero,
+html:not([data-theme="dark"]) main>.section:not(.section-dark):not(.contact-section){
+  background:linear-gradient(118deg,
+    #fbfaf5 0%,
+    #f8f8f2 34%,
+    #f5f8f1 68%,
+    #eff6ef 100%);
+}
+html:not([data-theme="dark"]) .section-soft{
+  background:linear-gradient(118deg,
+    #f8f8f2 0%,
+    #f4f7f0 52%,
+    #eef5ed 100%);
+}
