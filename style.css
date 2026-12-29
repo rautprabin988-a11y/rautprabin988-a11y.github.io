@@ -640,3 +640,101 @@ body{background:linear-gradient(145deg,#eaf4e9 0%,#dfeddf 48%,#edf5e9 100%)!impo
  .game-tab{min-height:108px!important}
  .contact-section .social-grid{max-width:100%!important}
 }
+
+
+/* Second visual pass: brighter liquid-glass navigation and a continuous
+   sage-to-forest transition into the final contact section. */
+.site-header{
+  background:linear-gradient(115deg,rgba(239,248,237,.52),rgba(221,238,220,.30) 48%,rgba(199,222,199,.38))!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  border-radius:999px!important;
+  box-shadow:0 10px 34px rgba(45,78,49,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
+  backdrop-filter:blur(30px) saturate(175%)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(175%)!important;
+}
+.nav-links{gap:7px!important}
+.nav-links a{
+  color:#294b32!important;background:transparent!important;border:1px solid transparent!important;
+  border-radius:999px!important;padding:7px 13px!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.45);
+  transition:all .25s ease!important;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:#183d25!important;
+  background:linear-gradient(120deg,rgba(255,255,255,.52),rgba(191,222,190,.34))!important;
+  border-color:rgba(255,255,255,.50)!important;
+  box-shadow:0 0 20px rgba(121,177,121,.20),inset 0 1px 0 rgba(255,255,255,.75)!important;
+  transform:translateY(-1px);
+}
+.site-header .brand{color:#24462d!important}
+.site-header .brand-dot{color:#679b6c!important}
+.site-header .nepal-clock{
+  background:linear-gradient(120deg,rgba(240,249,238,.72),rgba(208,231,207,.55))!important;
+  border:1px solid rgba(255,255,255,.72)!important;
+  color:#294a31!important;
+  box-shadow:0 5px 18px rgba(43,80,47,.09),inset 0 1px 0 rgba(255,255,255,.8)!important;
+  backdrop-filter:blur(20px) saturate(165%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(165%)!important;
+}
+.site-header .nepal-clock time,.site-header .nepal-clock .clock-date,
+.site-header .nepal-clock .clock-zone{color:#294a31!important}
+.site-header .clock-pulse{background:#75ae79!important;box-shadow:0 0 10px rgba(93,164,99,.55)!important}
+.site-header .menu-toggle span{background:#315c39!important}
+
+/* Lift the overall light theme: brighter sage, cleaner surfaces and gentle glow. */
+:root{--main-surface:#f0f7ed;--main-surface-2:#e5f1e2;--main-card:#fbfef9}
+html,body{background:#edf5e9!important}
+body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!important}
+.hero{background:linear-gradient(135deg,#f5f9ef 0%,#e7f2e4 58%,#f1f7e9 100%)!important}
+.section-soft{background:linear-gradient(135deg,#edf5e9,#e4f0e2)!important}
+.section:not(.contact-section){color:#24432c!important}
+.section h2,.section-heading h2{color:#21432b!important}
+.about-content p,.section-lead,.heading-note,.timeline-location,.timeline-more p,
+.interest-item p,.goal-copy p{color:#58715c!important}
+.timeline-card,.skill-card,.interest-item,.goal-panel{
+  box-shadow:0 12px 32px rgba(52,94,54,.09),0 0 24px rgba(173,211,166,.10)!important;
+  border-color:rgba(107,157,105,.20)!important;
+}
+.timeline-card:hover,.skill-card:hover,.interest-item:hover{
+  box-shadow:0 14px 34px rgba(52,94,54,.12),0 0 26px rgba(173,211,166,.20)!important;
+}
+
+/* Gradual colour journey: the goals section blends into the dark contact area. */
+#goals{
+  background:linear-gradient(180deg,#eaf3e6 0%,#dcebd9 34%,#b8d0b5 68%,#66836b 100%)!important;
+  padding-bottom:105px!important;
+}
+#goals .goal-panel{
+  background:linear-gradient(125deg,rgba(250,253,246,.94),rgba(225,240,220,.92))!important;
+  border:1px solid rgba(255,255,255,.62)!important;
+  box-shadow:0 18px 44px rgba(45,79,47,.12)!important;
+}
+.contact-section{
+  background:linear-gradient(180deg,#66836b 0%,#3d5943 17%,#203b29 43%,#122319 72%,#0b160f 100%)!important;
+  border-top:0!important;border-bottom:0!important;
+  color:#f2f7ef!important;
+  padding-top:92px!important;
+}
+.contact-section .contact-heading{margin-bottom:30px!important}
+.contact-section .contact-heading h2{color:#f4f8ef!important}
+.contact-section .contact-copy{color:#d0dfce!important}
+.contact-section .eyebrow{color:#dce9b8!important}
+.contact-section .social-card{
+  background:linear-gradient(135deg,rgba(230,244,222,.13),rgba(188,218,183,.075))!important;
+  border:1px solid rgba(222,241,213,.25)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+.contact-section .social-card:hover{
+  background:linear-gradient(135deg,rgba(230,244,222,.22),rgba(188,218,183,.14))!important;
+  border-color:rgba(232,245,208,.52)!important;
+}
+@media(max-width:800px){
+ .site-header{border-radius:22px!important}
+ .nav-links{background:linear-gradient(145deg,rgba(245,251,241,.97),rgba(222,239,219,.96))!important;border:1px solid rgba(255,255,255,.8)!important;box-shadow:0 14px 34px rgba(45,78,49,.14)!important}
+ .nav-links a{color:#294b32!important}
+}
+@media(max-width:600px){
+ .nav-links a{padding:8px 12px!important}
+ #goals{padding-bottom:75px!important}
+ .contact-section{padding-top:68px!important}
+}
