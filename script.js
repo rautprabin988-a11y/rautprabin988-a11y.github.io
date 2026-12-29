@@ -109,27 +109,14 @@ function updateNepalClock() {
 updateNepalClock();
 window.setInterval(updateNepalClock, 1000);
 
-/* Light mode is the default; remember the visitor's choice. */
-const themeToggle = document.querySelector("#theme-toggle");
-const themeIcon = themeToggle?.querySelector(".theme-icon");
-const themeLabel = themeToggle?.querySelector(".theme-label");
-function applyTheme(theme) {
-  const dark = theme === "dark";
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
-  if (themeIcon) themeIcon.textContent = dark ? "☀" : "☾";
-  if (themeLabel) themeLabel.textContent = dark ? "Light" : "Dark";
-  if (themeToggle) {
-    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    themeToggle.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
-  }
+/* Follow the visitor's operating-system theme automatically. No manual theme control or saved override. */
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+function applySystemTheme() {
+  document.documentElement.dataset.theme = systemTheme.matches ? "dark" : "light";
 }
-let savedTheme = "light";
-try { savedTheme = localStorage.getItem("prabin-site-theme") === "dark" ? "dark" : "light"; } catch (_) {}
-applyTheme(savedTheme);
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try { localStorage.setItem("prabin-site-theme", next); } catch (_) {}
-  });
+applySystemTheme();
+if (systemTheme.addEventListener) {
+  systemTheme.addEventListener("change", applySystemTheme);
+} else if (systemTheme.addListener) {
+  systemTheme.addListener(applySystemTheme);
 }
