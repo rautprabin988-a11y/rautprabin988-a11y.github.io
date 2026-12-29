@@ -813,3 +813,28 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
   #interests .interest-item{min-height:116px!important;flex-direction:row!important;align-items:center!important;padding:20px!important}
   #interests .interest-item>b{position:static!important}
 }
+
+
+/* Mobile visibility and readable learning journey — explicit fallbacks */
+#education .timeline{display:grid!important;width:100%!important;max-width:850px!important;margin:0 auto!important}
+#education .timeline-item{display:block!important;width:100%!important;min-width:0!important}
+#education .timeline-card{display:block!important;width:100%!important;min-width:0!important;visibility:visible!important;opacity:1!important}
+#education .timeline-card summary{display:flex!important;min-height:72px!important;visibility:visible!important;opacity:1!important}
+#education .timeline-summary-copy{display:flex!important;flex:1 1 auto!important;min-width:0!important}
+#education .timeline-card summary strong{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#23472d!important}
+#education .timeline-period,#education .timeline-location,#education .timeline-tag{display:inline-block!important;visibility:visible!important;opacity:1!important}
+#education .timeline-more{display:block!important}
+#education .timeline-more a{display:inline-block!important}
+@media(max-width:700px){
+  #education .section-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+  #education .timeline{gap:12px!important}
+  #education .timeline-card summary{padding:15px 14px!important;gap:10px!important}
+  #education .timeline-card summary strong{font-size:14px!important;line-height:1.4!important}
+  #education .timeline-period{font-size:9px!important;letter-spacing:1px!important}
+  #education .timeline-location{font-size:11px!important}
+  #education .timeline-tag{font-size:10px!important;white-space:normal!important}
+  #education .timeline-toggle{flex:0 0 27px!important}
+}
+@media(max-width:390px){
+  #education .timeline-card summary strong{font-size:13px!important}
+}
