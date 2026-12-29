@@ -162,3 +162,43 @@ html[data-theme="dark"] .skip-link{
   background:#263b2b;
   color:#fff;
 }
+
+
+/* Interests: clean, unboxed list with clear theme-aware accent colours */
+.interest-grid{
+  border:0;
+  border-top:0;
+  column-gap:42px;
+  row-gap:22px;
+}
+.interest-item,
+.interest-item:nth-child(odd),
+.interest-item:nth-child(even){
+  border:0;
+  padding:8px 0;
+  background:transparent;
+}
+.interest-item h3{
+  color:var(--green-dark);
+  transition:color .2s ease;
+}
+.interest-item>b{
+  color:var(--green);
+  opacity:.75;
+}
+html[data-theme="dark"] .interest-item h3{
+  color:#9bd8aa!important;
+}
+html[data-theme="dark"] .interest-item p{
+  color:#c1cec4!important;
+}
+html[data-theme="dark"] .interest-item>b,
+html[data-theme="dark"] .interest-item>span{
+  color:#9bd8aa!important;
+}
+@media(max-width:600px){
+  .interest-grid{row-gap:12px}
+  .interest-item,
+  .interest-item:nth-child(odd),
+  .interest-item:nth-child(even){padding:10px 0}
+}
