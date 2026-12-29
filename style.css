@@ -108,3 +108,57 @@ html[data-theme="dark"] body{background:#111a14;color:#edf4ef}html[data-theme="d
   .nepal-clock time{font-size:11px}
   .nepal-clock .clock-date{font-size:8px}
 }
+
+
+/* Dark-mode text contrast fixes: keep all text readable */
+html[data-theme="dark"] .accent-text,
+html[data-theme="dark"] .brand-dot,
+html[data-theme="dark"] .hero-nepali,
+html[data-theme="dark"] .timeline-period,
+html[data-theme="dark"] .fact-row strong,
+html[data-theme="dark"] .interest-item>span,
+html[data-theme="dark"] .interest-item>b,
+html[data-theme="dark"] .goal-steps b{
+  color:#9bd8aa!important;
+}
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .profile-caption,
+html[data-theme="dark"] .profile-card small,
+html[data-theme="dark"] .scroll-note,
+html[data-theme="dark"] .timeline-card p,
+html[data-theme="dark"] .fact-row span,
+html[data-theme="dark"] .timeline-tag,
+html[data-theme="dark"] .interest-item p,
+html[data-theme="dark"] .goal-copy>p,
+html[data-theme="dark"] .goal-steps span,
+html[data-theme="dark"] .about-content,
+html[data-theme="dark"] .about-content p,
+html[data-theme="dark"] .heading-note{
+  color:#d2ded5!important;
+}
+html[data-theme="dark"] .about-content .section-lead,
+html[data-theme="dark"] .timeline-card h3,
+html[data-theme="dark"] .interest-item h3{
+  color:#f0f5f1!important;
+}
+html[data-theme="dark"] .nav-links{color:#d2ded5}
+html[data-theme="dark"] .nav-links a:hover{color:#9bd8aa}
+html[data-theme="dark"] .nav-contact{
+  color:#edf4ef!important;
+  background:#1b2a20;
+  border-color:#405344;
+}
+html[data-theme="dark"] .timeline-tag{
+  background:#293b2e;
+  border:1px solid #405344;
+}
+html[data-theme="dark"] .tag-current{
+  color:#b9e7c2!important;
+  background:#294633;
+}
+html[data-theme="dark"] .skip-link{
+  background:#263b2b;
+  color:#fff;
+}
