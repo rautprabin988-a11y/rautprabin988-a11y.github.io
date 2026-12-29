@@ -51,7 +51,7 @@ function getPrabinAnswer(question) {
     return nepali ? "नमस्कार! Prabin Raut को वेबसाइटमा स्वागत छ। उहाँबारे शिक्षा, रुचि, सीप वा सामाजिक सञ्जालबारे सोध्न सक्नुहुन्छ।" : "Hello! Welcome to Prabin Raut’s website. You can ask about his education, interests, skills, or social profiles.";
   }
   if (has("education", "study", "college", "school", "पढाइ", "शिक्षा", "कलेज", "स्कुल")) {
-    return nepali ? "Prabin हाल Hukumal Multiple Campus, Butwal मा Tribhuvan University अन्तर्गत BBS Finance चौथो वर्षमा अध्ययनरत छन्। उनले Shree Saraswati Secondary School, Bangeshal बाट विद्यालय शिक्षा र Padmodaya Public School, Ghorahi बाट कक्षा ११–१२ को General Science अध्ययन गरेका हुन्।" : "Prabin is currently a fourth-year BBS Finance student at Hukumal Multiple Campus, Butwal, affiliated with Tribhuvan University. He studied at Shree Saraswati Secondary School in Bangeshal and completed Grades 11–12 in General Science at Padmodaya Public School, Ghorahi.";
+    return nepali ? "Prabin हाल Butwal Multiple Campus, Butwal मा Tribhuvan University अन्तर्गत BBS Finance चौथो वर्षमा अध्ययनरत छन्। उनले Shree Saraswati Secondary School, Bangeshal बाट विद्यालय शिक्षा र Padmodaya Public School, Ghorahi बाट कक्षा ११–१२ को General Science अध्ययन गरेका हुन्।" : "Prabin is currently a fourth-year BBS Finance student at Butwal Multiple Campus, Butwal, affiliated with Tribhuvan University. He studied at Shree Saraswati Secondary School in Bangeshal and completed Grades 11–12 in General Science at Padmodaya Public School, Ghorahi.";
   }
   if (has("skill", "excel", "computer", "ai", "communication", "सीप", "क्षमता")) {
     return nepali ? "Prabin का सीप तथा अभ्यासका क्षेत्रहरूमा Microsoft Word, Excel र PowerPoint, आधारभूत कम्प्युटर प्रयोग, AI tools, communication, cooking तथा केही practical skills पर्छन्।" : "Prabin’s current skills and practical experience include Microsoft Word, Excel and PowerPoint, basic computer use, AI tools, communication, cooking, and practical everyday tasks.";
@@ -176,4 +176,45 @@ if (systemTheme.addEventListener) {
  function flip(i){let card=deck[i];if(locked||card.hit||card.up)return;card.up=true;chosen.push(i);render();if(chosen.length===2){moveCount++;stats();let [a,b]=chosen.map(n=>deck[n]);if(a.icon===b.icon){a.hit=b.hit=true;matched++;chosen=[];stats();render();if(matched===8)complete();}else{locked=true;timer=setTimeout(()=>{a.up=b.up=false;chosen=[];locked=false;render();},750);}}}
  function complete(){playWinSound();if(!bestCount||moveCount<bestCount){bestCount=moveCount;try{localStorage.setItem("prabinMemoryBest",String(bestCount));}catch(_){}}stats();const gifts=[["Curiosity Star","You earned a star for staying curious! 🌟"],["Explorer Badge","You matched every pair — Explorer badge unlocked! 🏅"],["Lucky Rainbow","A little colour for a sharp memory. 🌈"],["Creative Spark","Keep your creative spark alive! ✨"]];let gift=gifts[Math.floor(Math.random()*gifts.length)];document.getElementById("reward-title").textContent=gift[0];document.getElementById("reward-message").textContent=gift[1];reward.hidden=false;reward.classList.add("celebrate-pop");window.setTimeout(()=>reward.classList.remove("celebrate-pop"),700);}
  document.getElementById("memory-restart").addEventListener("click",start);document.getElementById("memory-again").addEventListener("click",start);start();
+})();
+
+
+/* Drag the floating game and chat launchers on desktop and touch screens. */
+(()=>{
+ const pairs=[["games-widget","games-launcher"],["chat-widget","chat-launcher"]];
+ pairs.forEach(([widgetId,handleId])=>{
+  const widget=document.getElementById(widgetId),handle=document.getElementById(handleId);
+  if(!widget||!handle)return;
+  let startX=0,startY=0,originX=0,originY=0,moved=false,dragging=false;
+  handle.style.touchAction="none";
+  handle.style.cursor="grab";
+  handle.addEventListener("pointerdown",e=>{
+   if(e.button!==0&&e.pointerType==="mouse")return;
+   const rect=widget.getBoundingClientRect();
+   startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
+   moved=false;dragging=true;handle.setPointerCapture(e.pointerId);
+   handle.style.cursor="grabbing";
+  });
+  handle.addEventListener("pointermove",e=>{
+   if(!dragging)return;
+   const dx=e.clientX-startX,dy=e.clientY-startY;
+   if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+   if(!moved)return;
+   const x=Math.max(8,Math.min(window.innerWidth-widget.offsetWidth-8,originX+dx));
+   const y=Math.max(8,Math.min(window.innerHeight-widget.offsetHeight-8,originY+dy));
+   widget.style.left=x+"px";widget.style.top=y+"px";
+   widget.style.right="auto";widget.style.bottom="auto";
+   widget.style.transform="none";
+  });
+  const finish=()=>{
+   if(!dragging)return;
+   dragging=false;handle.style.cursor="grab";
+   if(moved){
+    const stopClick=e=>{e.preventDefault();e.stopImmediatePropagation();handle.removeEventListener("click",stopClick,true);};
+    handle.addEventListener("click",stopClick,true);
+   }
+  };
+  handle.addEventListener("pointerup",finish);
+  handle.addEventListener("pointercancel",finish);
+ });
 })();
