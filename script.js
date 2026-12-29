@@ -120,3 +120,56 @@ if (systemTheme.addEventListener) {
 } else if (systemTheme.addListener) {
   systemTheme.addListener(applySystemTheme);
 }
+
+
+/* Mini arcade: visitor vs a balanced Prabin AI, plus a solo memory game */
+const gamesLauncher=document.querySelector("#games-launcher");
+const gamesPanel=document.querySelector("#games-panel");
+const gamesClose=document.querySelector("#games-close");
+if(gamesLauncher&&gamesPanel){
+  const toggleGames=(open)=>{gamesPanel.hidden=!open;gamesLauncher.setAttribute("aria-expanded",String(open));};
+  gamesLauncher.addEventListener("click",()=>toggleGames(gamesPanel.hidden));
+  gamesClose?.addEventListener("click",()=>toggleGames(false));
+}
+const gameTabs=document.querySelectorAll(".game-tab");
+const gameScreens=document.querySelectorAll(".game-screen");
+ gameTabs.forEach(tab=>tab.addEventListener("click",()=>{
+  gameTabs.forEach(t=>{const active=t===tab;t.classList.toggle("active",active);t.setAttribute("aria-selected",String(active));});
+  gameScreens.forEach(screen=>screen.hidden=screen.id!==tab.getAttribute("aria-controls"));
+}));
+
+/* Tic-Tac-Toe: visitor is X; the AI mixes strong and casual moves so either side can win. */
+const tttBoard=document.querySelector("#ttt-board");
+const tttStatus=document.querySelector("#ttt-status");
+const tttScore=document.querySelector("#ttt-score");
+const tttWins=[ [0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6] ];
+let tttCells=Array(9).fill("");let tttOver=false;let tttTally={you:0,ai:0,draw:0};
+const tttWinner=()=>tttWins.find(line=>line.every(i=>tttCells[i]&&tttCells[i]===tttCells[line[0]]));
+function paintTtt(){tttBoard?.querySelectorAll("button").forEach((b,i)=>{b.textContent=tttCells[i];b.disabled=!!tttCells[i]||tttOver;b.classList.toggle("x-mark",tttCells[i]==="X");b.classList.toggle("o-mark",tttCells[i]==="O");});if(tttScore)tttScore.textContent=`You ${tttTally.you} · Prabin ${tttTally.ai} · Draws ${tttTally.draw}`;}
+function finishTtt(winner){tttOver=true;if(winner==="X"){tttTally.you++;tttStatus.textContent="You win! Nice move — Prabin wants a rematch.";}else if(winner==="O"){tttTally.ai++;tttStatus.textContent="Prabin wins this round. You can get him next time!";}else{tttTally.draw++;tttStatus.textContent="It’s a draw! A close match.";}paintTtt();}
+function aiMove(){if(tttOver)return;const open=tttCells.map((v,i)=>v?null:i).filter(v=>v!==null);if(!open.length){finishTtt(null);return;}
+  const findWinningMove=(mark)=>{for(const i of open){tttCells[i]=mark;const wins=!!tttWinner();tttCells[i]="";if(wins)return i;}return null;};
+  let move=null;const chance=Math.random();
+  if(chance<0.48){move=findWinningMove("O");if(move===null)move=findWinningMove("X");if(move===null&&open.includes(4))move=4;}
+  if(move===null||chance>=0.48)move=open[Math.floor(Math.random()*open.length)];
+  tttCells[move]="O";const line=tttWinner();if(line)finishTtt("O");else if(tttCells.every(Boolean))finishTtt(null);else{tttStatus.textContent="Your turn — choose a square.";paintTtt();}
+}
+function resetTtt(){tttCells=Array(9).fill("");tttOver=false;tttStatus.textContent="Your turn — choose a square.";paintTtt();}
+tttBoard?.addEventListener("click",event=>{const btn=event.target.closest("button[data-cell]");if(!btn||tttOver)return;const i=Number(btn.dataset.cell);if(tttCells[i])return;tttCells[i]="X";const line=tttWinner();if(line){finishTtt("X");return;}if(tttCells.every(Boolean)){finishTtt(null);return;}tttStatus.textContent="Prabin is thinking…";paintTtt();window.setTimeout(aiMove,420);});
+document.querySelector("#ttt-reset")?.addEventListener("click",resetTtt);paintTtt();
+
+/* Memory Match: a short solo challenge with a fresh digital surprise for every completed round. */
+const memoryBoard=document.querySelector("#memory-board");
+const memoryMoves=document.querySelector("#memory-moves");
+const memoryPairs=document.querySelector("#memory-pairs");
+const memoryReward=document.querySelector("#memory-reward");
+const memoryBest=document.querySelector("#memory-best");
+const memorySymbols=["🌟","🎈","🌈","🚀","🎧","🍀","🎨","⚽"];
+let memoryDeck=[],memoryChosen=[],memoryMoveCount=0,memoryMatched=0,memoryLocked=false,memoryTimer=null;
+let memoryBestValue=Number(localStorage.getItem("prabinMemoryBest")||0);
+function updateMemoryStats(){if(memoryMoves)memoryMoves.textContent=`Moves: ${memoryMoveCount}`;if(memoryPairs)memoryPairs.textContent=`Pairs: ${memoryMatched}/8`;if(memoryBest)memoryBest.textContent=memoryBestValue?`Best: ${memoryBestValue} moves`:"Best: —";}
+function startMemory(){if(memoryTimer)clearTimeout(memoryTimer);memoryDeck=[...memorySymbols,...memorySymbols].map((symbol,index)=>({symbol,id:index,matched:false,flipped:false}));for(let i=memoryDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[memoryDeck[i],memoryDeck[j]]=[memoryDeck[j],memoryDeck[i]];}memoryChosen=[];memoryMoveCount=0;memoryMatched=0;memoryLocked=false;if(memoryReward)memoryReward.hidden=true;renderMemory();updateMemoryStats();}
+function renderMemory(){if(!memoryBoard)return;memoryBoard.innerHTML="";memoryDeck.forEach((card,index)=>{const button=document.createElement("button");button.type="button";button.className="memory-card"+(card.flipped?" flipped":"")+(card.matched?" matched":"");button.textContent=card.flipped||card.matched?card.symbol:"?";button.setAttribute("aria-label",card.flipped||card.matched?card.symbol:"Hidden card");button.disabled=card.matched;button.addEventListener("click",()=>flipMemory(index));memoryBoard.appendChild(button);});}
+function flipMemory(index){if(memoryLocked)return;const card=memoryDeck[index];if(!card||card.matched||card.flipped)return;card.flipped=true;memoryChosen.push(index);renderMemory();if(memoryChosen.length===2){memoryMoveCount++;updateMemoryStats();const [a,b]=memoryChosen.map(i=>memoryDeck[i]);if(a.symbol===b.symbol){a.matched=b.matched=true;memoryMatched++;memoryChosen=[];renderMemory();updateMemoryStats();if(memoryMatched===8)completeMemory();}else{memoryLocked=true;memoryTimer=window.setTimeout(()=>{a.flipped=b.flipped=false;memoryChosen=[];memoryLocked=false;renderMemory();},750);}}}
+function completeMemory(){if(memoryBestValue===0||memoryMoveCount<memoryBestValue){memoryBestValue=memoryMoveCount;try{localStorage.setItem("prabinMemoryBest",String(memoryBestValue));}catch(error){}}updateMemoryStats();const gifts=[{title:"Curiosity Star",message:"You earned a star for staying curious. Keep exploring! 🌟"},{title:"Explorer Badge",message:"You matched every pair. Your Explorer badge is unlocked! 🏅"},{title:"Lucky Rainbow",message:"A little colour for a sharp memory. Thanks for visiting! 🌈"},{title:"Creative Spark",message:"You found every pair. Keep your creative spark alive! ✨"}];const gift=gifts[Math.floor(Math.random()*gifts.length)];document.querySelector("#reward-title").textContent=gift.title;document.querySelector("#reward-message").textContent=gift.message;memoryReward.hidden=false;}
+document.querySelector("#memory-restart")?.addEventListener("click",startMemory);document.querySelector("#memory-again")?.addEventListener("click",startMemory);startMemory();
