@@ -19,3 +19,39 @@ html[data-theme="dark"] body{background:#111a14;color:#edf4ef}html[data-theme="d
 @media(max-width:1000px){.nav-tools{gap:7px;margin-right:10px}.clock-date{display:none}.nepal-clock{padding:7px}.theme-label{display:none}}
 @media(max-width:800px){.nav-tools{margin-left:auto;margin-right:10px}.nav-links{order:3}.nav{position:relative}.menu-toggle{order:4}}
 @media(max-width:600px){.nav-tools{gap:5px;margin-right:5px}.nepal-clock{gap:5px;padding:6px 7px}.nepal-clock time{font-size:10px}.clock-zone{font-size:9px}.theme-toggle{padding:6px 8px}.theme-icon{font-size:14px}}
+
+
+/* Compact, grouped social media icons */
+.social-grid{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  max-width:460px;
+  margin:0 auto;
+}
+.social-card{
+  width:52px;
+  height:52px;
+  min-height:52px;
+  flex:0 0 52px;
+  justify-content:center;
+  padding:0;
+  border-radius:50%;
+  gap:0;
+}
+.social-card>span:nth-child(2),
+.social-card>b{display:none}
+.social-icon{
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+  border-radius:0;
+  background:transparent;
+}
+.social-icon svg{width:24px;height:24px}
+@media(max-width:600px){
+  .social-grid{gap:11px;max-width:100%}
+  .social-card{width:48px;height:48px;min-height:48px;flex-basis:48px}
+}
