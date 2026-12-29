@@ -223,3 +223,11 @@ html:not([data-theme="dark"]) .section-soft{
     #f4f7f0 52%,
     #eef5ed 100%);
 }
+
+/* Education heading: warm sage-gold accent that stays balanced in both themes */
+#education .section-heading h2 .accent-text{
+  color:#8b7650!important;
+}
+html[data-theme="dark"] #education .section-heading h2 .accent-text{
+  color:#d4c18f!important;
+}
