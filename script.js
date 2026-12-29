@@ -179,42 +179,92 @@ if (systemTheme.addEventListener) {
 })();
 
 
-/* Drag the floating game and chat launchers on desktop and touch screens. */
+/* Draggable floating Game and AI Assistant widgets (mouse + touch + saved positions). */
 (()=>{
- const pairs=[["games-widget","games-launcher"],["chat-widget","chat-launcher"]];
- pairs.forEach(([widgetId,handleId])=>{
-  const widget=document.getElementById(widgetId),handle=document.getElementById(handleId);
+ const widgets=[
+  {id:"games-widget",handleId:"games-launcher",storageKey:"prabinGameWidgetPosition"},
+  {id:"chat-widget",handleId:"chat-launcher",storageKey:"prabinAssistantWidgetPosition"}
+ ];
+ widgets.forEach(({id,handleId,storageKey})=>{
+  const widget=document.getElementById(id);
+  const handle=document.getElementById(handleId);
   if(!widget||!handle)return;
-  let startX=0,startY=0,originX=0,originY=0,moved=false,dragging=false;
+
+  let pointerId=null,startX=0,startY=0,originX=0,originY=0,moved=false;
   handle.style.touchAction="none";
   handle.style.cursor="grab";
-  handle.addEventListener("pointerdown",e=>{
-   if(e.button!==0&&e.pointerType==="mouse")return;
+  handle.setAttribute("title","Drag to move");
+
+  // Restore the visitor's last chosen position on this device.
+  try{
+   const saved=JSON.parse(localStorage.getItem(storageKey)||"null");
+   if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
+    widget.style.left=saved.x+"px";
+    widget.style.top=saved.y+"px";
+    widget.style.right="auto";
+    widget.style.bottom="auto";
+   }
+  }catch(_){/* Ignore unavailable or invalid local storage. */}
+
+  handle.addEventListener("pointerdown",event=>{
+   if(event.pointerType==="mouse"&&event.button!==0)return;
+   pointerId=event.pointerId;
    const rect=widget.getBoundingClientRect();
-   startX=e.clientX;startY=e.clientY;originX=rect.left;originY=rect.top;
-   moved=false;dragging=true;handle.setPointerCapture(e.pointerId);
+   startX=event.clientX;
+   startY=event.clientY;
+   originX=rect.left;
+   originY=rect.top;
+   moved=false;
+   handle.setPointerCapture(pointerId);
    handle.style.cursor="grabbing";
   });
-  handle.addEventListener("pointermove",e=>{
-   if(!dragging)return;
-   const dx=e.clientX-startX,dy=e.clientY-startY;
-   if(Math.abs(dx)+Math.abs(dy)>5)moved=true;
+
+  handle.addEventListener("pointermove",event=>{
+   if(pointerId===null||event.pointerId!==pointerId)return;
+   const dx=event.clientX-startX;
+   const dy=event.clientY-startY;
+   if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
    if(!moved)return;
-   const x=Math.max(8,Math.min(window.innerWidth-widget.offsetWidth-8,originX+dx));
-   const y=Math.max(8,Math.min(window.innerHeight-widget.offsetHeight-8,originY+dy));
-   widget.style.left=x+"px";widget.style.top=y+"px";
-   widget.style.right="auto";widget.style.bottom="auto";
+
+   const maxX=Math.max(8,window.innerWidth-widget.offsetWidth-8);
+   const maxY=Math.max(8,window.innerHeight-widget.offsetHeight-8);
+   const x=Math.max(8,Math.min(maxX,originX+dx));
+   const y=Math.max(8,Math.min(maxY,originY+dy));
+   widget.style.left=x+"px";
+   widget.style.top=y+"px";
+   widget.style.right="auto";
+   widget.style.bottom="auto";
    widget.style.transform="none";
   });
-  const finish=()=>{
-   if(!dragging)return;
-   dragging=false;handle.style.cursor="grab";
+
+  const finish=event=>{
+   if(pointerId===null||(event&&event.pointerId!==pointerId))return;
+   pointerId=null;
+   handle.style.cursor="grab";
    if(moved){
-    const stopClick=e=>{e.preventDefault();e.stopImmediatePropagation();handle.removeEventListener("click",stopClick,true);};
-    handle.addEventListener("click",stopClick,true);
+    const rect=widget.getBoundingClientRect();
+    try{localStorage.setItem(storageKey,JSON.stringify({x:Math.round(rect.left),y:Math.round(rect.top)}));}catch(_){}
+    // Prevent the click that browsers send after a drag; a normal tap still opens the widget.
+    const suppressClick=clickEvent=>{
+     clickEvent.preventDefault();
+     clickEvent.stopImmediatePropagation();
+     handle.removeEventListener("click",suppressClick,true);
+    };
+    handle.addEventListener("click",suppressClick,true);
    }
   };
   handle.addEventListener("pointerup",finish);
   handle.addEventListener("pointercancel",finish);
+
+  // Keep both launchers inside the visible screen after a resize or rotation.
+  window.addEventListener("resize",()=>{
+   const rect=widget.getBoundingClientRect();
+   const x=Math.max(8,Math.min(window.innerWidth-widget.offsetWidth-8,rect.left));
+   const y=Math.max(8,Math.min(window.innerHeight-widget.offsetHeight-8,rect.top));
+   widget.style.left=x+"px";
+   widget.style.top=y+"px";
+   widget.style.right="auto";
+   widget.style.bottom="auto";
+  });
  });
 })();
