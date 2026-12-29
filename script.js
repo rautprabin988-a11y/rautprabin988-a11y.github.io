@@ -132,13 +132,37 @@ if (systemTheme.addEventListener) {
  launcher.addEventListener("click",()=>panel.hidden?open():shut());
  close?.addEventListener("click",shut);
  const tabs=[...document.querySelectorAll(".game-tab")],screens=[...document.querySelectorAll(".game-screen")];
+ // Short celebratory sounds using the browser audio engine (no external files).
+ let audioCtx=null;
+ function playWinSound(){
+   try{
+     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+     if(audioCtx.state==="suspended") audioCtx.resume();
+     const notes=[523.25,659.25,783.99,1046.5];
+     notes.forEach((freq,i)=>{
+       const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),start=audioCtx.currentTime+i*.13;
+       osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);
+       gain.gain.exponentialRampToValueAtTime(.16,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.28);
+       osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start);osc.stop(start+.3);
+     });
+   }catch(err){/* Sound may be unavailable in a restricted browser. */}
+ }
+ function celebrate(message){
+   status.textContent=message+" 🎉";
+   playWinSound();
+   const old=panel.querySelector(".win-celebration");old?.remove();
+   const banner=document.createElement("div");banner.className="win-celebration";
+   banner.innerHTML='<span class="win-confetti">✦ ✧ ✦</span><strong>CONGRATULATIONS!</strong><small>'+message+'</small>';
+   panel.insertBefore(banner,panel.querySelector(".game-tabs"));
+   window.setTimeout(()=>banner.remove(),3200);
+ }
  tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(t=>{let yes=t===tab;t.classList.toggle("active",yes);t.setAttribute("aria-selected",String(yes));});screens.forEach(s=>s.hidden=s.id!==tab.getAttribute("aria-controls"));}));
  const board=document.getElementById("ttt-board"),status=document.getElementById("ttt-status"),score=document.getElementById("ttt-score");
  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
  let cells=Array(9).fill(""),done=false,tally={you:0,ai:0,draw:0},busy=false;
  const winner=()=>lines.find(line=>line.every(i=>cells[i]&&cells[i]===cells[line[0]]));
  const paint=()=>{board.querySelectorAll("button").forEach((b,i)=>{b.textContent=cells[i];b.disabled=!!cells[i]||done||busy;b.classList.toggle("x-mark",cells[i]==="X");b.classList.toggle("o-mark",cells[i]==="O");});score.textContent="You "+tally.you+" · Prabin "+tally.ai+" · Draws "+tally.draw;};
- const finish=w=>{done=true;if(w==="X"){tally.you++;status.textContent="You win! Great move — rematch?";}else if(w==="O"){tally.ai++;status.textContent="Prabin wins this round. Try again!";}else{tally.draw++;status.textContent="A draw! Well played."; }paint();};
+ const finish=w=>{done=true;if(w==="X"){tally.you++;celebrate("You won the round! Great move!");}else if(w==="O"){tally.ai++;status.textContent="Prabin wins this round. Try again!";}else{tally.draw++;status.textContent="A draw! Well played."; }paint();};
  const reset=()=>{cells=Array(9).fill("");done=false;busy=false;status.textContent="Your turn — choose a square.";paint();};
  function ai(){if(done)return;let open=cells.map((v,i)=>v?null:i).filter(i=>i!==null);const winMove=mark=>{for(const i of open){cells[i]=mark;let yes=!!winner();cells[i]="";if(yes)return i;}return null;};let move=null;const roll=Math.random();if(roll<.55){move=winMove("O");if(move===null)move=winMove("X");if(move===null&&open.includes(4))move=4;}if(move===null)move=open[Math.floor(Math.random()*open.length)];cells[move]="O";if(winner())finish("O");else if(cells.every(Boolean))finish(null);else{busy=false;status.textContent="Your turn — choose a square.";paint();}}
  board.addEventListener("click",e=>{const b=e.target.closest("[data-cell]");if(!b||done||busy)return;const i=Number(b.dataset.cell);if(cells[i])return;cells[i]="X";if(winner())return finish("X");if(cells.every(Boolean))return finish(null);busy=true;status.textContent="Prabin is thinking…";paint();setTimeout(ai,350);});
@@ -150,6 +174,6 @@ if (systemTheme.addEventListener) {
  function render(){mb.innerHTML="";deck.forEach((card,i)=>{const b=document.createElement("button");b.type="button";b.className="memory-card"+(card.up?" flipped":"")+(card.hit?" matched":"");b.textContent=card.up||card.hit?card.icon:"?";b.disabled=card.hit;b.setAttribute("aria-label",card.up||card.hit?card.icon:"Hidden card");b.addEventListener("click",()=>flip(i));mb.appendChild(b);});}
  function start(){clearTimeout(timer);deck=[...icons,...icons].map(icon=>({icon,up:false,hit:false}));for(let i=deck.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[deck[i],deck[k]]=[deck[k],deck[i]];}chosen=[];moveCount=0;matched=0;locked=false;reward.hidden=true;stats();render();}
  function flip(i){let card=deck[i];if(locked||card.hit||card.up)return;card.up=true;chosen.push(i);render();if(chosen.length===2){moveCount++;stats();let [a,b]=chosen.map(n=>deck[n]);if(a.icon===b.icon){a.hit=b.hit=true;matched++;chosen=[];stats();render();if(matched===8)complete();}else{locked=true;timer=setTimeout(()=>{a.up=b.up=false;chosen=[];locked=false;render();},750);}}}
- function complete(){if(!bestCount||moveCount<bestCount){bestCount=moveCount;try{localStorage.setItem("prabinMemoryBest",String(bestCount));}catch(_){}}stats();const gifts=[["Curiosity Star","You earned a star for staying curious! 🌟"],["Explorer Badge","You matched every pair — Explorer badge unlocked! 🏅"],["Lucky Rainbow","A little colour for a sharp memory. 🌈"],["Creative Spark","Keep your creative spark alive! ✨"]];let gift=gifts[Math.floor(Math.random()*gifts.length)];document.getElementById("reward-title").textContent=gift[0];document.getElementById("reward-message").textContent=gift[1];reward.hidden=false;}
+ function complete(){playWinSound();if(!bestCount||moveCount<bestCount){bestCount=moveCount;try{localStorage.setItem("prabinMemoryBest",String(bestCount));}catch(_){}}stats();const gifts=[["Curiosity Star","You earned a star for staying curious! 🌟"],["Explorer Badge","You matched every pair — Explorer badge unlocked! 🏅"],["Lucky Rainbow","A little colour for a sharp memory. 🌈"],["Creative Spark","Keep your creative spark alive! ✨"]];let gift=gifts[Math.floor(Math.random()*gifts.length)];document.getElementById("reward-title").textContent=gift[0];document.getElementById("reward-message").textContent=gift[1];reward.hidden=false;reward.classList.add("celebrate-pop");window.setTimeout(()=>reward.classList.remove("celebrate-pop"),700);}
  document.getElementById("memory-restart").addEventListener("click",start);document.getElementById("memory-again").addEventListener("click",start);start();
 })();
