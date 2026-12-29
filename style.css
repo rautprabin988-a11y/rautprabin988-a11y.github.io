@@ -346,3 +346,15 @@ html[data-theme="dark"] .memory-card.flipped,html[data-theme="dark"] .memory-car
 .games-widget{z-index:9999!important}
 .games-panel.is-open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 .games-panel[hidden]:not(.is-open){display:none!important}
+
+
+/* Victory moment for the mini arcade */
+.win-celebration{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0 0 12px;padding:12px 10px;border:1px solid #d8c27c;border-radius:13px;text-align:center;background:linear-gradient(115deg,#fff4cf,#f8e7a7,#fff8df);color:#604512;animation:win-pop .38s cubic-bezier(.2,.8,.2,1) both}
+.win-celebration strong{font:900 16px Manrope,sans-serif;letter-spacing:1.2px}
+.win-celebration small{font-size:11px;font-weight:700}
+.win-confetti{font-size:19px;letter-spacing:9px;color:#b77b20;animation:win-sparkle .8s ease-in-out infinite alternate}
+.memory-reward.celebrate-pop{animation:win-pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes win-pop{0%{transform:scale(.86);opacity:0}70%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+@keyframes win-sparkle{from{transform:translateY(1px) scale(.94);opacity:.7}to{transform:translateY(-2px) scale(1.08);opacity:1}}
+html[data-theme="dark"] .win-celebration{background:linear-gradient(115deg,#47391b,#5b4820,#3e351e);border-color:#947b3e;color:#ffedb5}
+@media(prefers-reduced-motion:reduce){.win-celebration,.win-confetti,.memory-reward.celebrate-pop{animation:none}}
