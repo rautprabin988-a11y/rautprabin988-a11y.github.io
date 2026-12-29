@@ -341,3 +341,8 @@ html[data-theme="dark"] .memory-card.flipped,html[data-theme="dark"] .memory-car
 @media(hover:none){#education .timeline-card:hover{transform:none;box-shadow:none}#education .timeline-card:active{transform:scale(.99)}}
 @media(max-width:600px){#education .timeline{gap:10px}#education .timeline-item{grid-template-columns:27px minmax(0,1fr);gap:9px}#education .timeline-marker{width:23px;height:23px;font-size:9px}#education .timeline-card summary{padding:11px 12px}#education .timeline-card summary strong{font-size:12px}#education .timeline-location{font-size:9px}#education .timeline-tag{font-size:8px}#education .timeline-more{margin:0 12px 11px}}
 @media(prefers-reduced-motion:reduce){#education .timeline-card,#education .timeline-marker,#education .timeline-toggle{transition:none}}
+
+/* Ensure the arcade opens above page content and remains clickable. */
+.games-widget{z-index:9999!important}
+.games-panel.is-open{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.games-panel[hidden]:not(.is-open){display:none!important}
