@@ -738,3 +738,78 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
  #goals{padding-bottom:75px!important}
  .contact-section{padding-top:68px!important}
 }
+
+
+/* What I'm Into: fluid, rounded liquid-glass interest bubbles.
+   Larger tap targets and type scale remain comfortable on phones. */
+#interests .interest-grid{
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;
+  gap:16px!important;
+  align-items:stretch!important;
+}
+#interests .interest-item{
+  position:relative!important;
+  min-height:150px!important;
+  padding:25px 24px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  overflow:hidden!important;
+  border-radius:30px!important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.92),transparent 58%),
+    linear-gradient(145deg,rgba(255,255,255,.78),rgba(219,239,216,.58))!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 12px 30px rgba(49,91,53,.09),inset 0 1px 0 rgba(255,255,255,.92)!important;
+  backdrop-filter:blur(22px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(155%)!important;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-radius .35s ease!important;
+}
+#interests .interest-item:before{
+  content:""!important;position:absolute!important;inset:1px!important;
+  border-radius:inherit!important;pointer-events:none!important;
+  background:linear-gradient(125deg,rgba(255,255,255,.36),transparent 48%,rgba(145,194,143,.10))!important;
+}
+#interests .interest-item:hover{
+  transform:translateY(-5px) scale(1.012)!important;
+  border-radius:38px 25px 38px 25px!important;
+  box-shadow:0 18px 38px rgba(49,91,53,.14),0 0 26px rgba(176,218,169,.22),inset 0 1px 0 #fff!important;
+}
+#interests .interest-item>div{position:relative!important;z-index:1!important;min-width:0}
+#interests .interest-item h3{font-size:clamp(17px,1.5vw,20px)!important;line-height:1.25!important;margin:0 0 8px!important;color:#24472e!important}
+#interests .interest-item p{font-size:14px!important;line-height:1.65!important;margin:0!important;color:#5c765f!important}
+#interests .interest-item>b{
+  position:relative!important;z-index:1!important;margin-left:auto!important;
+  align-self:flex-start!important;font-size:18px!important;color:#6b9d70!important;
+  opacity:.8!important;
+}
+#interests .interest-item>span{display:none!important}
+#goals .goal-steps{gap:12px!important}
+#goals .goal-steps span{
+  display:flex!important;align-items:center!important;
+  border-radius:999px!important;padding:12px 17px!important;
+  background:rgba(255,255,255,.38)!important;
+  border:1px solid rgba(255,255,255,.45)!important;
+  color:#31563a!important;font-size:14px!important;
+}
+#goals .goal-steps b{display:none!important}
+.timeline-item{grid-template-columns:1fr!important}
+.timeline-marker{display:none!important}
+.skill-number{display:none!important}
+@media(max-width:700px){
+  #interests .interest-grid{grid-template-columns:1fr 1fr!important;gap:11px!important}
+  #interests .interest-item{
+    min-height:145px!important;padding:19px 16px!important;
+    gap:8px!important;border-radius:25px!important;
+    align-items:flex-start!important;flex-direction:column!important;
+  }
+  #interests .interest-item h3{font-size:16px!important}
+  #interests .interest-item p{font-size:13px!important;line-height:1.55!important}
+  #interests .interest-item>b{position:absolute!important;right:15px!important;top:13px!important}
+}
+@media(max-width:390px){
+  #interests .interest-grid{grid-template-columns:1fr!important}
+  #interests .interest-item{min-height:116px!important;flex-direction:row!important;align-items:center!important;padding:20px!important}
+  #interests .interest-item>b{position:static!important}
+}
