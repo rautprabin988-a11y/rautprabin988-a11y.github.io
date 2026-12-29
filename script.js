@@ -93,3 +93,43 @@ if (chatForm && chatInput && chatMessages) {
     });
   });
 }
+
+/* Live Nepal time: Asia/Kathmandu (NPT, UTC+05:45) */
+const nepalTime = document.querySelector("#nepal-time");
+const nepalDate = document.querySelector("#nepal-date");
+function updateNepalClock() {
+  const now = new Date();
+  if (nepalTime) nepalTime.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kathmandu", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+  }).format(now);
+  if (nepalDate) nepalDate.textContent = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kathmandu", day: "2-digit", month: "short", year: "numeric"
+  }).format(now);
+}
+updateNepalClock();
+window.setInterval(updateNepalClock, 1000);
+
+/* Light mode is the default; remember the visitor's choice. */
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = themeToggle?.querySelector(".theme-icon");
+const themeLabel = themeToggle?.querySelector(".theme-label");
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  if (themeIcon) themeIcon.textContent = dark ? "☀" : "☾";
+  if (themeLabel) themeLabel.textContent = dark ? "Light" : "Dark";
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeToggle.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("prabin-site-theme") === "dark" ? "dark" : "light"; } catch (_) {}
+applyTheme(savedTheme);
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("prabin-site-theme", next); } catch (_) {}
+  });
+}
