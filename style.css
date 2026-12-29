@@ -314,3 +314,30 @@ html[data-theme="dark"] .ttt-board button.x-mark{color:#9bd8aa}html[data-theme="
 html[data-theme="dark"] .memory-card.flipped,html[data-theme="dark"] .memory-card.matched{background:#34483a;border-color:#789b7e}
 @media(max-width:600px){.games-widget{left:12px;bottom:14px}.games-panel{bottom:58px}.games-launcher{padding:11px 14px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.games-launcher,.ttt-board button,.memory-card{transition:none}}
+
+
+/* Compact, touch-friendly learning journey cards */
+#education .timeline{max-width:760px;gap:12px}
+#education .timeline-item{grid-template-columns:32px minmax(0,1fr);gap:11px;align-items:center}
+#education .timeline-marker{width:27px;height:27px;font-size:10px;box-shadow:0 0 0 4px var(--green-pale);transition:transform .22s,background .22s}
+#education .timeline-card{padding:0;overflow:hidden;border-radius:11px;background:var(--surface,#fff);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+#education .timeline-card:hover{transform:translateY(-3px);border-color:#9bb9a0;box-shadow:0 9px 22px rgba(32,65,42,.09)}
+#education .timeline-card[open]{border-color:#86a98d;background:#fbfdfb;box-shadow:0 8px 22px rgba(32,65,42,.08)}
+#education .timeline-card summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;cursor:pointer;user-select:none}
+#education .timeline-card summary::-webkit-details-marker{display:none}
+#education .timeline-summary-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#education .timeline-period{font-size:8px;letter-spacing:1.15px;margin-bottom:3px}
+#education .timeline-card summary strong{font:700 14px Manrope,sans-serif;line-height:1.4;color:var(--ink)}
+#education .timeline-location{font-size:10px;color:var(--muted);margin:2px 0 7px}
+#education .timeline-tag{font-size:9px;padding:4px 7px;border-radius:5px;line-height:1.35}
+#education .timeline-toggle{flex:0 0 25px;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:17px;font-weight:400;transition:transform .2s,background .2s,color .2s}
+#education .timeline-card[open] .timeline-toggle{transform:rotate(45deg);background:var(--green);color:white;border-color:var(--green)}
+#education .timeline-more{margin:0 16px 13px;padding:9px 11px;border-left:2px solid var(--green);background:var(--green-pale);border-radius:0 7px 7px 0}
+#education .timeline-more p{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 5px}
+#education .timeline-more a{font-size:10px;font-weight:700;color:var(--green-dark);text-decoration:underline;text-underline-offset:3px}
+#education .timeline-marker{transition:transform .22s,box-shadow .22s}
+#education .timeline-item:has(.timeline-card[open]) .timeline-marker{transform:scale(1.08);box-shadow:0 0 0 5px var(--green-pale)}
+#education .timeline-card summary:active{background:var(--green-pale)}
+@media(hover:none){#education .timeline-card:hover{transform:none;box-shadow:none}#education .timeline-card:active{transform:scale(.99)}}
+@media(max-width:600px){#education .timeline{gap:10px}#education .timeline-item{grid-template-columns:27px minmax(0,1fr);gap:9px}#education .timeline-marker{width:23px;height:23px;font-size:9px}#education .timeline-card summary{padding:11px 12px}#education .timeline-card summary strong{font-size:12px}#education .timeline-location{font-size:9px}#education .timeline-tag{font-size:8px}#education .timeline-more{margin:0 12px 11px}}
+@media(prefers-reduced-motion:reduce){#education .timeline-card,#education .timeline-marker,#education .timeline-toggle{transition:none}}
