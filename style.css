@@ -574,3 +574,69 @@ body{background:linear-gradient(145deg,#eaf4e9 0%,#dfeddf 48%,#edf5e9 100%)!impo
  .hero-photo-shape{width:202px!important;height:202px!important}
  .profile-avatar{width:194px!important;height:194px!important}
 }
+
+
+/* Requested refinements: softer glass navigation, compact arcade launcher,
+   clear game chooser, and a brighter, left-aligned contact area. */
+.site-header{
+  background:rgba(18,35,24,.30)!important;
+  border-color:rgba(235,248,236,.20)!important;
+  backdrop-filter:blur(28px) saturate(155%)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(155%)!important;
+  box-shadow:0 10px 34px rgba(8,20,12,.10),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+.games-launcher{
+  width:54px!important;height:54px!important;padding:0!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;
+  background:linear-gradient(145deg,#c6e6c5,#e4dfad)!important;
+  color:#183522!important;border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:0 9px 28px rgba(15,40,22,.24)!important;
+}
+.games-launcher span:first-child{font-size:25px!important;line-height:1}
+.games-panel{width:min(390px,calc(100vw - 32px))!important}
+.game-tabs{
+  display:grid!important;grid-template-columns:1fr 1fr!important;
+  gap:10px!important;padding:0!important;background:transparent!important;
+}
+.game-tab{
+  min-height:116px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;
+  padding:13px 8px!important;border:1px solid rgba(65,112,73,.22)!important;
+  border-radius:15px!important;background:linear-gradient(145deg,#f7fbf5,#e8f2e6)!important;
+  color:#23432c!important;box-shadow:0 5px 16px rgba(22,55,29,.06)!important;
+}
+.game-choice-logo{font-size:30px;line-height:1.2}
+.game-choice-name{font-size:12px;font-weight:800}
+.game-tab small{font-size:10px;color:#687e6b}
+.game-tab.active{
+  background:linear-gradient(145deg,#dcefd9,#f1edcf)!important;
+  border-color:#8eb991!important;box-shadow:0 0 0 2px rgba(89,145,94,.12)!important;
+}
+.contact-section{
+  background:radial-gradient(ellipse at 18% 5%,rgba(65,104,66,.30),transparent 48%),#111c14!important;
+}
+.contact-section .contact-heading{max-width:720px!important;margin:0 auto 25px 0!important;text-align:left!important}
+.contact-section .contact-copy{max-width:560px!important}
+.contact-section .social-grid{
+  max-width:660px!important;margin:0 auto 0 0!important;
+  justify-content:flex-start!important;
+}
+.contact-section .social-card{
+  background:linear-gradient(135deg,rgba(42,70,47,.92),rgba(31,52,37,.96))!important;
+  border:1px solid rgba(190,220,175,.24)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.contact-section .social-card:hover{
+  background:linear-gradient(135deg,rgba(59,91,60,.98),rgba(39,66,45,.98))!important;
+  border-color:rgba(215,232,175,.55)!important;
+  transform:translateY(-3px)!important;
+}
+.contact-section .social-card strong{color:#f4f7e9!important}
+.contact-section .social-card small{color:#c0d0bd!important}
+.contact-section .social-card>b{color:#e1d69b!important}
+.contact-section .social-icon{color:#d8e8c9!important}
+@media(max-width:600px){
+ .games-launcher{width:49px!important;height:49px!important}
+ .game-tab{min-height:108px!important}
+ .contact-section .social-grid{max-width:100%!important}
+}
