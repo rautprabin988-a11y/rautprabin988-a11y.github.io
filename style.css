@@ -490,3 +490,17 @@ body{background:var(--alex-bg)!important;color:var(--alex-text)!important}
  .hero{min-height:650px}
  .section{padding:68px 0}
 }
+
+/* Fine tuning: portrait fit, liquid-glass navigation and soft bloom buttons */
+.site-header{background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.025))!important;border:1px solid rgba(225,255,232,.17)!important;box-shadow:0 12px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;backdrop-filter:blur(24px) saturate(155%)!important;-webkit-backdrop-filter:blur(24px) saturate(155%)!important}
+.nav-links{gap:10px!important}
+.nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid transparent;color:#d8e4da;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,color .25s ease,transform .25s ease}
+.nav-links a:hover,.nav-links a.active{color:#eaffef!important;background:rgba(39,196,91,.16);border-color:rgba(89,235,132,.22);box-shadow:0 0 18px rgba(39,196,91,.15),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(-1px)}
+.nepal-clock{padding:8px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(4,15,9,.78),rgba(13,35,21,.55));border:1px solid rgba(255,255,255,.10);color:#d8e5db!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 18px rgba(0,0,0,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero-visual{isolation:isolate}
+.hero-photo-shape{width:245px;height:245px;border-radius:50%!important;transform:none!important;background:radial-gradient(circle at 35% 25%,#39e477,#20b94f 72%)!important;box-shadow:0 0 0 12px rgba(39,196,91,.075),0 0 48px rgba(39,196,91,.18)}
+.profile-avatar{width:224px!important;height:224px!important;aspect-ratio:1/1;object-fit:cover!important;object-position:center 22%!important;border-radius:50%!important;background:#27c45b!important;border:7px solid #27c45b!important;box-shadow:0 8px 26px rgba(0,0,0,.24)!important;overflow:hidden}
+.button.button-primary,.games-launcher,.chat-launcher{border-radius:999px!important;transition:transform .25s ease,box-shadow .25s ease,background .25s ease!important}
+.button.button-primary:hover,.games-launcher:hover,.chat-launcher:hover{transform:translateY(-2px);box-shadow:0 0 0 5px rgba(39,196,91,.09),0 0 28px rgba(39,196,91,.24)!important}
+@media(max-width:800px){.nav-links{gap:7px!important}.nav-links a{min-height:38px;padding:0 14px}.nepal-clock{padding:6px 9px}.hero-photo-shape{width:205px;height:205px}.profile-avatar{width:188px!important;height:188px!important}}
+@media(max-width:480px){.nav-links a{font-size:12px}.profile-avatar{width:180px!important;height:180px!important}.hero-photo-shape{width:197px;height:197px}}
