@@ -104,6 +104,62 @@
       </div>
     </div></section>
   </main>
+  <aside class="games-widget" aria-label="Mini games">
+    <button class="games-launcher" id="games-launcher" type="button" aria-expanded="false" aria-controls="games-panel"><span aria-hidden="true">🎮</span><span>Play a game</span></button>
+    <section class="games-panel" id="games-panel" aria-label="Mini games" hidden>
+      <header class="games-header"><div><strong>Prabin’s Mini Arcade</strong><small>A little fun before you go?</small></div><button id="games-close" type="button" aria-label="Close games">×</button></header>
+      <div class="game-tabs" role="tablist" aria-label="Choose a game">
+        <button class="game-tab active" id="tab-ttt" type="button" role="tab" aria-selected="true" aria-controls="game-ttt">Tic-Tac-Toe</button>
+        <button class="game-tab" id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="game-memory">Memory Match</button>
+      </div>
+      <section class="game-screen" id="game-ttt" role="tabpanel" aria-labelledby="tab-ttt">
+        <p class="game-intro">You are <b>X</b>. Play against Prabin’s game AI — both sides have a fair chance!</p>
+        <div class="ttt-status" id="ttt-status" aria-live="polite">Your turn — choose a square.</div>
+        <div class="ttt-board" id="ttt-board" aria-label="Tic-Tac-Toe board">
+          <button type="button" data-cell="0" aria-label="Square 1"></button><button type="button" data-cell="1" aria-label="Square 2"></button><button type="button" data-cell="2" aria-label="Square 3"></button>
+          <button type="button" data-cell="3" aria-label="Square 4"></button><button type="button" data-cell="4" aria-label="Square 5"></button><button type="button" data-cell="5" aria-label="Square 6"></button>
+          <button type="button" data-cell="6" aria-label="Square 7"></button><button type="button" data-cell="7" aria-label="Square 8"></button><button type="button" data-cell="8" aria-label="Square 9"></button>
+        </div>
+        <div class="game-actions"><button class="game-action primary" id="ttt-reset" type="button">Play again</button><span class="game-score" id="ttt-score">You 0 · Prabin 0 · Draws 0</span></div>
+      </section>
+      <section class="game-screen" id="game-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+        <p class="game-intro">Find all 8 matching pairs. Finish the game to unlock a little digital gift!</p>
+        <div class="memory-meta"><span id="memory-moves">Moves: 0</span><span id="memory-pairs">Pairs: 0/8</span></div>
+        <div class="memory-board" id="memory-board" aria-label="Memory matching cards"></div>
+        <div class="memory-reward" id="memory-reward" aria-live="polite" hidden><span class="reward-icon">🎁</span><strong id="reward-title">A little gift for you!</strong><p id="reward-message"></p><button class="game-action primary" id="memory-again" type="button">Play again</button></div>
+        <div class="game-actions"><button class="game-action" id="memory-restart" type="button">Restart game</button><span class="game-score" id="memory-best">Best: —</span></div>
+      </section>
+      <p class="games-footer">No sign-in needed · Your scores stay on this device.</p>
+    </section>
+  </aside>
+  <aside class="games-widget" aria-label="Mini games">
+    <button class="games-launcher" id="games-launcher" type="button" aria-expanded="false" aria-controls="games-panel"><span aria-hidden="true">🎮</span><span>Play a game</span></button>
+    <section class="games-panel" id="games-panel" aria-label="Mini games" hidden>
+      <header class="games-header"><div><strong>Prabin’s Mini Arcade</strong><small>A little fun before you go?</small></div><button id="games-close" type="button" aria-label="Close games">×</button></header>
+      <div class="game-tabs" role="tablist" aria-label="Choose a game">
+        <button class="game-tab active" id="tab-ttt" type="button" role="tab" aria-selected="true" aria-controls="game-ttt">Tic-Tac-Toe</button>
+        <button class="game-tab" id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="game-memory">Memory Match</button>
+      </div>
+      <section class="game-screen" id="game-ttt" role="tabpanel" aria-labelledby="tab-ttt">
+        <p class="game-intro">You are <b>X</b>. Play against Prabin’s game AI — both sides have a fair chance!</p>
+        <div class="ttt-status" id="ttt-status" aria-live="polite">Your turn — choose a square.</div>
+        <div class="ttt-board" id="ttt-board" aria-label="Tic-Tac-Toe board">
+          <button type="button" data-cell="0" aria-label="Square 1"></button><button type="button" data-cell="1" aria-label="Square 2"></button><button type="button" data-cell="2" aria-label="Square 3"></button>
+          <button type="button" data-cell="3" aria-label="Square 4"></button><button type="button" data-cell="4" aria-label="Square 5"></button><button type="button" data-cell="5" aria-label="Square 6"></button>
+          <button type="button" data-cell="6" aria-label="Square 7"></button><button type="button" data-cell="7" aria-label="Square 8"></button><button type="button" data-cell="8" aria-label="Square 9"></button>
+        </div>
+        <div class="game-actions"><button class="game-action primary" id="ttt-reset" type="button">Play again</button><span class="game-score" id="ttt-score">You 0 · Prabin 0 · Draws 0</span></div>
+      </section>
+      <section class="game-screen" id="game-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+        <p class="game-intro">Find all 8 matching pairs. Finish the game to unlock a little digital gift!</p>
+        <div class="memory-meta"><span id="memory-moves">Moves: 0</span><span id="memory-pairs">Pairs: 0/8</span></div>
+        <div class="memory-board" id="memory-board" aria-label="Memory matching cards"></div>
+        <div class="memory-reward" id="memory-reward" aria-live="polite" hidden><span class="reward-icon">🎁</span><strong id="reward-title">A little gift for you!</strong><p id="reward-message"></p><button class="game-action primary" id="memory-again" type="button">Play again</button></div>
+        <div class="game-actions"><button class="game-action" id="memory-restart" type="button">Restart game</button><span class="game-score" id="memory-best">Best: —</span></div>
+      </section>
+      <p class="games-footer">No sign-in needed · Your scores stay on this device.</p>
+    </section>
+  </aside>
   <aside class="chat-widget" aria-label="Prabin website assistant"><button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel"><span class="chat-launch-icon">✦</span><span>Ask about Prabin</span></button><section class="chat-panel" id="chat-panel" aria-label="Chat with Prabin assistant" hidden><header class="chat-header"><div><strong>Prabin’s Assistant</strong><small>नेपाली वा English मा सोध्नुहोस्</small></div><button id="chat-close" type="button" aria-label="Close chat">×</button></header><div class="chat-messages" id="chat-messages" aria-live="polite"><div class="chat-bubble bot">नमस्कार! म Prabin को वेबसाइट सहायक हुँ। उहाँबारे के जान्न चाहनुहुन्छ? / Hello! Ask me about Prabin.</div></div><div class="chat-suggestions"><button type="button" data-question="education">Education</button><button type="button" data-question="skills">Skills</button><button type="button" data-question="interests">Interests</button></div><form class="chat-form" id="chat-form"><input id="chat-input" type="text" placeholder="Type a message..." aria-label="Your message" autocomplete="off" required><button type="submit" aria-label="Send message">➤</button></form></section></aside>
 
   <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">P</span><span>Prabin<span class="brand-dot">.</span></span></a><p>Designed with curiosity in Nepal.</p><a href="#home" class="back-top">Back to top ↑</a><span class="copyright">© <span id="year"></span> Prabin Raut</span></div></footer>
