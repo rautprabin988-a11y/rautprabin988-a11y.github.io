@@ -231,3 +231,42 @@ html:not([data-theme="dark"]) .section-soft{
 html[data-theme="dark"] #education .section-heading h2 .accent-text{
   color:#d4c18f!important;
 }
+
+
+/* Minimal transparent header with social shortcuts and right-aligned utilities */
+.site-header{
+  background:rgba(25,34,28,.78);
+  border-bottom:1px solid rgba(255,255,255,.09);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.nav{justify-content:space-between}
+.nav-left{display:flex;align-items:center;gap:24px}
+.site-header .brand{color:#f3f6f3}
+.site-header .brand-dot{color:#a9d4b1}
+.nav-socials{display:flex;align-items:center;gap:11px}
+.nav-socials a{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.18);border-radius:50%;
+  color:#e8f1e9;background:rgba(255,255,255,.07);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.nav-socials a:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.nav-socials svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.nav-tools{margin:0 0 0 auto;gap:18px}
+.site-header .nepal-clock time{color:#f4f7f4}
+.site-header .nepal-clock .clock-date{color:#c2cdc4}
+.site-header .theme-toggle{background:rgba(255,255,255,.08);color:#f0f5f1;border:1px solid rgba(255,255,255,.2)}
+.site-header .theme-toggle:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
+html[data-theme="dark"] .site-header{background:rgba(12,19,14,.78);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .site-header .brand{color:#f3f6f3}
+html[data-theme="dark"] .site-header .nepal-clock time{color:#f4f7f4}
+html[data-theme="dark"] .site-header .nepal-clock .clock-date{color:#c2cdc4}
+html[data-theme="dark"] .site-header .theme-toggle{background:rgba(255,255,255,.08);color:#f0f5f1;border-color:rgba(255,255,255,.2)}
+@media(max-width:600px){
+  .nav-left{gap:12px}
+  .nav-socials{gap:7px}
+  .nav-socials a{width:30px;height:30px}
+  .nav-socials svg{width:15px;height:15px}
+  .nav-tools{gap:10px;margin:0 0 0 auto}
+}
