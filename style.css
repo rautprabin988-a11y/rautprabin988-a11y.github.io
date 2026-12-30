@@ -866,17 +866,4 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
 }
 
 
-/* Lightweight liquid-like scroll movement: keep compositor-friendly transforms. */
-main > section.section {
-  position: relative;
-  z-index: 1;
-  transform-origin: 50% 0%;
-  transform: translate3d(0, var(--liquid-lift, 0px), 0) scale(var(--liquid-scale, 1));
-  will-change: transform;
-}
-@media (prefers-reduced-motion: reduce) {
-  main > section.section {
-    transform: none !important;
-    will-change: auto;
-  }
-}
+/* Native browser scrolling: no section compression or scroll animation. */
