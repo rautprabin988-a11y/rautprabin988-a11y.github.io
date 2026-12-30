@@ -9,8 +9,6 @@
     frame = 0;
     if (reducedMotion.matches) {
       sections.forEach(section => {
-        section.style.removeProperty("--liquid-progress");
-        section.style.removeProperty("--liquid-radius");
         section.style.removeProperty("--liquid-scale");
         section.style.removeProperty("--liquid-lift");
       });
@@ -23,8 +21,6 @@
       if (!next) return;
       const nextTop = next.getBoundingClientRect().top;
       const progress = Math.max(0, Math.min(1, (viewport - nextTop) / (viewport * 0.82)));
-      section.style.setProperty("--liquid-progress", progress.toFixed(3));
-      section.style.setProperty("--liquid-radius", (progress * 46).toFixed(1) + "px");
       section.style.setProperty("--liquid-scale", (1 - progress * 0.075).toFixed(4));
       section.style.setProperty("--liquid-lift", (progress * -12).toFixed(1) + "px");
     });
