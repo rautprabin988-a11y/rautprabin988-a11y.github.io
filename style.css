@@ -864,3 +864,27 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
  .games-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 105px)}
  .chat-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 105px)}
 }
+
+
+/* Liquid-like scroll compression between portfolio sections. */
+main > section.section {
+  position: relative;
+  z-index: 1;
+  transform-origin: 50% 0%;
+  transform: translate3d(0, var(--liquid-lift, 0px), 0) scale(var(--liquid-scale, 1));
+  border-radius: var(--liquid-radius, 0px);
+  clip-path: inset(0 round var(--liquid-radius, 0px));
+  filter: blur(calc(var(--liquid-progress, 0) * .7px));
+  box-shadow: 0 calc(var(--liquid-progress, 0) * 22px) calc(var(--liquid-progress, 0) * 48px) rgba(13, 35, 20, .12);
+  will-change: transform, clip-path, filter;
+  transition: border-radius .08s linear, clip-path .08s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  main > section.section {
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    will-change: auto;
+  }
+}
