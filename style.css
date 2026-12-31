@@ -1266,3 +1266,17 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
 .project-status{color:var(--muted);font-weight:600}
 @media(max-width:700px){.projects-grid{grid-template-columns:1fr}.project-card{min-height:260px;padding:23px}.project-card h3{font-size:19px}}
 @media(prefers-color-scheme:dark){html[data-theme="dark"] .project-card{background:#1b2a20;border-color:#35463a}}
+
+
+/* Website development journey story card */
+.project-journey-card{grid-column:1/-1;min-height:0}
+.journey-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;width:100%;margin-top:25px}
+.journey-story h4{font:700 13px/1.4 Manrope;color:var(--ink);margin:0 0 7px}
+.journey-story p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.journey-story a{color:var(--green-dark);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.journey-tools{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
+.journey-tools span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:10px;font-weight:600}
+.journey-thanks{grid-column:1/-1;padding:18px 20px;border-left:3px solid var(--green);background:var(--soft);border-radius:0 10px 10px 0}
+.journey-quote{grid-column:1/-1;margin:0;padding:0;font:700 16px/1.65 Manrope;color:var(--green-dark)}
+.journey-future{grid-column:1/-1}
+@media(max-width:700px){.journey-story{grid-template-columns:1fr;gap:18px}.journey-quote{font-size:14px}.journey-thanks{padding:15px}}
