@@ -1035,3 +1035,31 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
   }
   .hero .hero-visual .profile-avatar{border-radius:14px!important}
 }
+
+
+/* Final portrait correction: preserve the full source image without white letterboxing. */
+.hero .hero-visual .profile-avatar{
+  display:block!important;
+  width:100%!important;
+  max-width:390px!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:16px!important;
+  margin:0!important;
+}
+.hero .hero-visual{
+  background:transparent!important;
+  padding:0!important;
+}
+@media(max-width:600px){
+  .hero .hero-visual .profile-avatar{
+    width:100%!important;
+    max-width:330px!important;
+    border-radius:14px!important;
+  }
+}
