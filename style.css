@@ -1247,3 +1247,22 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
 @media(prefers-reduced-motion:reduce){
   .hero .hero-secondary-button{transition:none!important}
 }
+
+
+/* Premium personal-brand project showcase */
+.projects-section{background:var(--paper)}
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{display:flex;flex-direction:column;align-items:flex-start;min-height:300px;padding:30px;border:1px solid var(--line);border-radius:16px;background:var(--white);box-shadow:0 12px 34px rgba(29,62,42,.045)}
+.project-topline{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;margin-bottom:25px}
+.project-type{font-size:9px;letter-spacing:1.4px;font-weight:800;color:var(--green)}
+.project-index{font:700 12px Manrope;color:var(--muted)}
+.project-card h3{font:800 21px/1.35 Manrope;letter-spacing:-.6px;margin:0 0 12px;color:var(--ink)}
+.project-card>p{font-size:13px;color:var(--muted);margin:0 0 20px;max-width:480px}
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.project-tags span{padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:10px;font-weight:600}
+.project-link,.project-status{margin-top:22px;font-size:12px;font-weight:700;color:var(--green-dark)}
+.project-link span{margin-left:5px}
+.project-link:hover{text-decoration:underline;text-underline-offset:4px}
+.project-status{color:var(--muted);font-weight:600}
+@media(max-width:700px){.projects-grid{grid-template-columns:1fr}.project-card{min-height:260px;padding:23px}.project-card h3{font-size:19px}}
+@media(prefers-color-scheme:dark){html[data-theme="dark"] .project-card{background:#1b2a20;border-color:#35463a}}
