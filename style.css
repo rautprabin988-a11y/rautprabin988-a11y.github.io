@@ -894,3 +894,57 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
 .hero .scroll-note{position:static!important;display:flex!important;margin:22px auto 0!important;justify-content:center!important;left:auto!important;bottom:auto!important}
 @media(max-width:800px){.hero{padding:48px 0 36px!important}.hero .hero-grid{gap:24px!important}.hero .hero-visual{width:100%!important;max-width:650px!important}}
 @media(max-width:600px){.hero{padding:38px 0 30px!important}.hero .hero-visual .profile-avatar{border-radius:18px!important}.hero .hero-visual figcaption{font-size:11px!important}}
+
+
+/* Corrective fix: enforce a real rectangular homepage portrait on all screens.
+   This intentionally overrides older circular-avatar rules earlier in this stylesheet. */
+.hero .hero-socials{display:none!important}
+.hero .hero-grid{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  gap:28px!important;
+  min-height:0!important;
+}
+.hero .hero-copy{
+  order:1!important;
+  width:100%!important;
+  max-width:760px!important;
+}
+.hero .hero-visual{
+  order:2!important;
+  display:block!important;
+  width:100%!important;
+  max-width:560px!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+.hero .hero-visual .profile-avatar{
+  display:block!important;
+  width:100%!important;
+  max-width:560px!important;
+  height:auto!important;
+  aspect-ratio:3/4!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:18px!important;
+  border:1px solid #dce6dc!important;
+  background:#fff!important;
+  box-shadow:0 12px 36px rgba(20,35,25,.10)!important;
+  margin:0!important;
+}
+.hero .hero-visual figcaption{
+  margin-top:10px!important;
+  text-align:center!important;
+}
+@media(max-width:600px){
+  .hero .hero-visual{max-width:100%!important}
+  .hero .hero-visual .profile-avatar{
+    width:100%!important;
+    max-width:100%!important;
+    border-radius:14px!important;
+  }
+}
