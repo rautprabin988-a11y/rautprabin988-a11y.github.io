@@ -1097,3 +1097,40 @@ body{background:linear-gradient(145deg,#f5f9ef 0%,#e8f2e5 42%,#f0f6e9 100%)!impo
     border-radius:14px!important;
   }
 }
+
+
+/* Final portrait sizing: show the complete original photo, never crop it. */
+.hero .hero-visual{
+  width: min(100%, 300px)!important;
+  max-width:300px!important;
+  margin-top:24px!important;
+  padding:0!important;
+  background:transparent!important;
+  align-self:center!important;
+}
+.hero .hero-visual .profile-avatar{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:300px!important;
+  aspect-ratio:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:14px!important;
+  background:transparent!important;
+  border:0!important;
+}
+@media(max-width:600px){
+  .hero .hero-visual{
+    width:min(72vw,270px)!important;
+    max-width:270px!important;
+    margin-top:24px!important;
+  }
+  .hero .hero-visual .profile-avatar{
+    width:100%!important;
+    max-width:270px!important;
+    height:auto!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+  }
+}
